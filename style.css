@@ -170,3 +170,58 @@ footer .logo{background:none;color:#f3ead9;-webkit-background-clip:initial}
 .prod .ph img{animation:prodIn 1.2s cubic-bezier(.16,.84,.24,1) both}
 @keyframes prodIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
 .aviso{box-shadow:0 16px 40px rgba(22,33,60,.3)}
+
+/* ---- NINHO & MEL: fundo preto absoluto, brilho subtil animado (pedido de amor 2026-12-26) ---- */
+html,body{background:#000!important}
+body{color:#f3ead9;position:relative}
+body:before{content:"";position:fixed;inset:-18%;z-index:0;pointer-events:none;background:
+ radial-gradient(ellipse 42% 30% at 18% 12%,rgba(212,175,105,.16),transparent 68%),
+ radial-gradient(ellipse 38% 28% at 84% 78%,rgba(243,234,217,.10),transparent 70%),
+ radial-gradient(circle at 72% 22%,rgba(212,175,105,.12),transparent 24%),
+ radial-gradient(circle at 28% 86%,rgba(180,155,127,.10),transparent 26%);
+ animation:ninhoBrilho 14s ease-in-out infinite alternate;will-change:transform,opacity}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:
+ radial-gradient(circle,rgba(255,232,178,.75) 0 1px,transparent 1.6px),
+ radial-gradient(circle,rgba(255,255,255,.55) 0 1px,transparent 1.5px),
+ radial-gradient(circle,rgba(212,175,105,.65) 0 1.2px,transparent 1.8px);
+ background-size:190px 190px,260px 260px,340px 340px;background-position:20px 40px,120px 90px,60px 170px;
+ animation:ninhoPontos 18s linear infinite alternate}
+@keyframes ninhoBrilho{from{transform:translate3d(-2.5%,-1.5%,0) scale(1);opacity:.72}50%{opacity:1}to{transform:translate3d(2.5%,2%,0) scale(1.06);opacity:.82}}
+@keyframes ninhoPontos{from{background-position:20px 40px,120px 90px,60px 170px;opacity:.28}50%{opacity:.58}to{background-position:70px -30px,40px 150px,130px 90px;opacity:.34}}
+.topbar,header,main,section,footer,.pagina{position:relative;z-index:1}
+.topbar{background-color:#000;background-image:linear-gradient(100deg,#000 40%,rgba(212,175,105,.28) 50%,#000 60%);color:#f3ead9;border-bottom:1px solid rgba(212,175,105,.28)}
+header{background:rgba(0,0,0,.94);border-bottom:1px solid rgba(212,175,105,.30);box-shadow:none}
+header.scrolled{box-shadow:0 12px 36px rgba(0,0,0,.72)}
+.logo{background:linear-gradient(100deg,#f3ead9 42%,#d4af69 50%,#f3ead9 58%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small,.eyebrow,.card .cat-n{color:#d4af69}
+nav.main{color:#f3ead9}
+.menu{background:#000;color:#f3ead9}
+.menu-links a{color:#f3ead9}.menu-links a span{color:#d4af69}.menu-links a:hover{color:#d4af69}
+section,.split,.news,.maison,footer,.pagina{background-color:#000!important}
+.maison{background-image:radial-gradient(ellipse at 20% 0%,rgba(212,175,105,.18),transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(212,175,105,.12),transparent 55%)}
+footer{background:#000;color:#d8cdb8;border-top:1px solid rgba(212,175,105,.24)}
+footer .logo{background:none;color:#f3ead9;-webkit-background-clip:initial}
+h2,.card h3,.serv h3,.prod h1,.det b{color:#fff}
+.sub,.split .txt p,.serv p,.maison p{color:#d8cdb8}
+.pagina p[style],.prod p[style]{color:#d8cdb8!important}
+.card{color:#f3ead9}.card .ph,.prod .ph{background:#000}
+.card:hover{box-shadow:0 22px 48px rgba(212,175,105,.14)}
+.serv{background:#000;border:1px solid rgba(212,175,105,.24)}
+.btn{background:#d4af69;color:#000;border-color:#d4af69}
+.btn:hover{background:#f3ead9;border-color:#f3ead9;color:#000}
+.btn.ghost{background:transparent;color:#f3ead9;border-color:rgba(243,234,217,.72)}
+.btn.ghost:hover{background:#f3ead9;color:#000}
+.btn.light{background:#f3ead9;color:#000;border-color:#f3ead9}
+.iconbtn{background:#000;border-color:rgba(212,175,105,.55);color:#f3ead9}
+.iconbtn:hover{background:#d4af69;color:#000}
+.filtros button{background:#000;border-color:rgba(212,175,105,.48);color:#f3ead9}
+.filtros button.on,.filtros button:hover{background:#d4af69;color:#000;border-color:#d4af69}
+input,select,textarea{background:#000;color:#fff;border-color:rgba(212,175,105,.42)}
+input::placeholder,textarea::placeholder{color:#a99a80}
+label{color:#d4af69}
+.det,.det div,.line{border-color:rgba(212,175,105,.24)}
+.qtd button{background:#000;color:#f3ead9;border-color:rgba(212,175,105,.5)}
+.qtd button:hover{background:#d4af69;color:#000}
+.aviso{background:#f3ead9;color:#000}
+#progresso{background:linear-gradient(90deg,#d4af69,#fff3d6)}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
