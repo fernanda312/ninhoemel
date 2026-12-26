@@ -1,0 +1,1 @@
+(function(){function sw(img){var s=img.getAttribute('src');if(s&&window.IMG&&IMG[s])img.src=IMG[s];}function scan(){document.querySelectorAll('img[src^="img/"]').forEach(sw);}new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',scan);scan();})();

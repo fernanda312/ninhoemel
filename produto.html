@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto — Ninho &amp; Mel</title><meta name="description" content="Ninho &amp; Mel — roupa, peluches e presentes para bebé e criança. Preços em MT."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=ninho3"></head><body>
+<div class="topbar">Nova coleção · Entrega em todo o país</div>
+<header><div class="hrow"><button class="iconbtn" data-menu>☰ Menu</button><a class="logo" href="index.html">Ninho &amp; Mel<small>Bebé · Criança</small></a><div class="hbtns"><a class="iconbtn" id="loginBtn" href="conta.html">Entrar</a><a class="iconbtn" href="encomenda.html">Encomenda<span id="encCount"></span></a></div></div>
+<nav class="main"><a href="index.html#nascimento">Nascimento</a><a href="index.html#loja" data-f="menina">Menina</a><a href="index.html#loja" data-f="menino">Menino</a><a href="index.html#peluches">Peluches</a><a href="index.html#loja" data-f="quarto">Quarto</a><a href="index.html#presentes">Presentes</a><a href="chat.html">Chat</a></nav></header>
+<div class="menu" id="menu"><button class="iconbtn menu-close" data-close>✕ Fechar</button><div class="menu-in"><div class="menu-links">
+<a href="index.html#nascimento" data-img="img/bebe.jpg"><span>01</span>Nascimento</a>
+<a href="index.html#loja" data-img="img/menina.jpg"><span>02</span>Menina</a>
+<a href="index.html#loja" data-img="img/menino.jpg"><span>03</span>Menino</a>
+<a href="index.html#peluches" data-img="img/leon.jpg"><span>04</span>Peluches</a>
+<a href="index.html#loja" data-img="img/quarto.jpg"><span>05</span>Quarto</a>
+<a href="index.html#presentes" data-img="img/presente.jpg"><span>06</span>Presentes</a>
+<a href="conta.html" data-img="img/enxoval.jpg"><span>07</span>A minha conta</a>
+<a href="chat.html" data-img="img/coelho.jpg"><span>08</span>Chat</a>
+</div><div class="menu-img"><img id="menuImg" src="img/bebe.jpg" alt=""></div></div></div>
+
+<main class="pagina"><div class="wrap"><div class="prod" id="prod"></div>
+<section style="padding-bottom:0"><p class="eyebrow">Descubra também</p><h2>Outras peças da coleção</h2><div class="grid" id="rel"></div></section>
+</div></main>
+<footer><div class="wrap"><a class="logo" href="index.html">Ninho &amp; Mel<small>Bebé · Criança</small></a>
+<div class="flinks"><a href="index.html#loja">Loja</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div>
+<p>Roupa, peluches e presentes para bebé e criança · Pagamento M-Pesa e e-Mola · Entrega em todo o país</p>
+<p style="margin-top:10px">© 2026 Ninho &amp; Mel. Todos os direitos reservados.</p></div></footer>
+<script src="produtos.js?v=ninho3"></script><script src="supabase.js?v=ninho3"></script><script src="app.js?v=ninho3"></script>
+<script>
+let id=new URLSearchParams(location.search).get('id')||'ourico';
+let p=PRODUTOS.find(x=>x.id===id)||PRODUTOS[0];document.title=p.nome+' — Ninho & Mel';
+prod.innerHTML='<div class="ph"><img src="'+p.img+'" alt="'+p.nome+'"></div><div><p class="eyebrow" style="text-align:left">'+p.catNome+'</p><h1>'+p.nome+'</h1><p class="preco">'+fmt(p.preco)+'</p><p style="color:#5a6478;font-weight:300;font-size:17px">'+p.desc+'</p>'
++'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><button class="btn" onclick="adicionar(\''+p.id+'\')">Adicionar à encomenda</button><a class="btn ghost" href="encomenda.html">Ver encomenda</a></div>'
++'<div class="det"><div><b>Material</b><span>'+p.mat+'</span></div><div><b>Tamanho</b><span>'+p.tam+'</span></div><div><b>Idade</b><span>'+p.idade+'</span></div><div><b>Entrega</b><span>Em todo o país, 2–5 dias úteis</span></div><div><b>Pagamento</b><span>M-Pesa e e-Mola</span></div><div><b>Troca</b><span>14 dias, peça por usar</span></div></div></div>';
+rel.innerHTML=PRODUTOS.filter(x=>x.id!==p.id).slice(0,4).map((x,i)=>'<article class="card card-in" style="animation-delay:'+(i*80)+'ms"><a href="produto.html?id='+x.id+'"><div class="ph"><img loading="lazy" src="'+x.img+'" alt="'+x.nome+'"></div><h3>'+x.nome+'</h3><p class="preco">'+fmt(x.preco)+'</p></a><button class="btn" onclick="adicionar(\''+x.id+'\')">Adicionar</button></article>').join('');
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-swap.js"></script></body></html>

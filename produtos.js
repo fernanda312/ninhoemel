@@ -1,0 +1,17 @@
+
+const PRODUTOS=[
+{id:'ourico',nome:'Ouriço de Peluche',cat:'peluches',catNome:'Peluches',preco:1299,img:'img/leon.jpg',desc:'O companheiro emblemático da casa, em peluche marfim ultra macio, para abraçar desde os primeiros dias.',mat:'Peluche hipoalergénica',tam:'25 cm',idade:'Desde o nascimento'},
+{id:'coelho',nome:'Coelho Abraço',cat:'peluches',catNome:'Peluches',preco:1199,img:'img/coelho.jpg',desc:'Coelho de orelhas longas em tom areia, textura densa e toque de veludo.',mat:'Peluche hipoalergénica',tam:'30 cm',idade:'Desde o nascimento'},
+{id:'elefante',nome:'Elefante Taupe',cat:'peluches',catNome:'Peluches',preco:1249,img:'img/elefante.jpg',desc:'Elefante sentado em taupe suave, companheiro de quarto e de histórias.',mat:'Peluche hipoalergénica',tam:'28 cm',idade:'Desde o nascimento'},
+{id:'doudou',nome:'Doudou Coelho Riscas',cat:'peluches',catNome:'Peluches',preco:749,img:'img/peluche2.jpg',desc:'Naninha com coelhinho em riscas azul-marinho, para consolar e adormecer.',mat:'Algodão e peluche',tam:'40 × 40 cm',idade:'Desde o nascimento'},
+{id:'doudou2',nome:'Doudou Laço',cat:'peluches',catNome:'Peluches',preco:799,img:'img/peluche3.jpg',desc:'Naninha marfim com laço às riscas e bordado delicado.',mat:'Algodão e peluche',tam:'40 × 40 cm',idade:'Desde o nascimento'},
+{id:'enxoval',nome:'Conjunto Enxoval Tricô',cat:'nascimento',catNome:'Nascimento',preco:2499,img:'img/enxoval.jpg',desc:'Conjunto de tricô marfim: macacão, casaco, gorro e meias, em algodão orgânico.',mat:'Algodão orgânico',tam:'0–3 meses',idade:'Nascimento'},
+{id:'presente',nome:'Caixa Presente Nascimento',cat:'nascimento',catNome:'Nascimento',preco:1999,img:'img/presente.jpg',desc:'Caixa pronta a oferecer com peça de tricô, sapatinhos e cartão, em tons marfim e rosa pó.',mat:'Algodão e tricô',tam:'0–6 meses',idade:'Nascimento'},
+{id:'vestido',nome:'Vestido Bordado Marfim',cat:'menina',catNome:'Menina',preco:1699,img:'img/vestido.jpg',desc:'Vestido de linho marfim com peito bordado à mão e manga comprida.',mat:'Linho e algodão',tam:'6 meses – 6 anos',idade:'Bebé e criança'},
+{id:'menino',nome:'Conjunto Menino Areia',cat:'menino',catNome:'Menino',preco:1399,img:'img/menino.jpg',desc:'Conjunto em tons areia, corte clássico e tecido respirável para todos os dias.',mat:'Algodão',tam:'6 meses – 6 anos',idade:'Bebé e criança'},
+{id:'sapatos',nome:'Sapatinhos Primeiros Passos',cat:'menina',catNome:'Menina',preco:899,img:'img/sapatos.jpg',desc:'Sapatinhos macios de sola flexível, para os primeiros passos com conforto.',mat:'Pele macia',tam:'16–22',idade:'Primeiros passos'},
+{id:'manta',nome:'Manta Tricô Creme',cat:'quarto',catNome:'Quarto',preco:1099,img:'img/manta.jpg',desc:'Manta de tricô creme, quente e leve, para berço, carrinho e colo.',mat:'Algodão e lã suave',tam:'80 × 100 cm',idade:'Desde o nascimento'},
+{id:'mobile',nome:'Mobile de Berço',cat:'quarto',catNome:'Quarto',preco:1499,img:'img/mobile.jpg',desc:'Mobile artesanal em tons naturais, para embalar o olhar e o sono do bebé.',mat:'Madeira e tecido',tam:'Ø 25 cm',idade:'Desde o nascimento'},
+{id:'berco',nome:'Berço Quarto Sereno',cat:'quarto',catNome:'Quarto',preco:12999,img:'img/quarto.jpg',desc:'Berço clássico em madeira lacada marfim, linhas intemporais para o quarto do bebé.',mat:'Madeira maciça',tam:'140 × 70 cm',idade:'Nascimento – 3 anos'}
+];
+function fmt(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT';}

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encomenda — Ninho &amp; Mel</title><meta name="description" content="Ninho &amp; Mel — roupa, peluches e presentes para bebé e criança. Preços em MT."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=ninho3"></head><body>
+<div class="topbar">Nova coleção · Entrega em todo o país</div>
+<header><div class="hrow"><button class="iconbtn" data-menu>☰ Menu</button><a class="logo" href="index.html">Ninho &amp; Mel<small>Bebé · Criança</small></a><div class="hbtns"><a class="iconbtn" id="loginBtn" href="conta.html">Entrar</a><a class="iconbtn" href="encomenda.html">Encomenda<span id="encCount"></span></a></div></div>
+<nav class="main"><a href="index.html#nascimento">Nascimento</a><a href="index.html#loja" data-f="menina">Menina</a><a href="index.html#loja" data-f="menino">Menino</a><a href="index.html#peluches">Peluches</a><a href="index.html#loja" data-f="quarto">Quarto</a><a href="index.html#presentes">Presentes</a><a href="chat.html">Chat</a></nav></header>
+<div class="menu" id="menu"><button class="iconbtn menu-close" data-close>✕ Fechar</button><div class="menu-in"><div class="menu-links">
+<a href="index.html#nascimento" data-img="img/bebe.jpg"><span>01</span>Nascimento</a>
+<a href="index.html#loja" data-img="img/menina.jpg"><span>02</span>Menina</a>
+<a href="index.html#loja" data-img="img/menino.jpg"><span>03</span>Menino</a>
+<a href="index.html#peluches" data-img="img/leon.jpg"><span>04</span>Peluches</a>
+<a href="index.html#loja" data-img="img/quarto.jpg"><span>05</span>Quarto</a>
+<a href="index.html#presentes" data-img="img/presente.jpg"><span>06</span>Presentes</a>
+<a href="conta.html" data-img="img/enxoval.jpg"><span>07</span>A minha conta</a>
+<a href="chat.html" data-img="img/coelho.jpg"><span>08</span>Chat</a>
+</div><div class="menu-img"><img id="menuImg" src="img/bebe.jpg" alt=""></div></div></div>
+
+<main class="pagina"><div class="wrap" style="max-width:720px"><p class="eyebrow">Encomenda</p><h2>A sua encomenda</h2><div id="lista"></div><div id="totalBox"></div>
+<form id="f" style="margin-top:20px"><label>Nome</label><input name="nome" required><label>Telefone (M-Pesa / e-Mola)</label><input name="telefone" required inputmode="tel"><label>E-mail</label><input name="email" type="email"><label>Endereço de entrega</label><input name="endereco" placeholder="Cidade, bairro"><label>Pagamento</label><select name="pag"><option>M-Pesa</option><option>e-Mola</option></select><label>Notas</label><textarea name="notas" rows="2"></textarea>
+<button class="btn" style="width:100%;margin-top:24px">Confirmar encomenda</button><p id="msg" style="font-weight:500;margin-top:16px;text-align:center"></p></form></div></main>
+<footer><div class="wrap"><a class="logo" href="index.html">Ninho &amp; Mel<small>Bebé · Criança</small></a>
+<div class="flinks"><a href="index.html#loja">Loja</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div>
+<p>Roupa, peluches e presentes para bebé e criança · Pagamento M-Pesa e e-Mola · Entrega em todo o país</p>
+<p style="margin-top:10px">© 2026 Ninho &amp; Mel. Todos os direitos reservados.</p></div></footer>
+<script src="produtos.js?v=ninho3"></script><script src="supabase.js?v=ninho3"></script><script src="app.js?v=ninho3"></script>
+<script>
+function desenhar(){let c=carrinho();
+lista.innerHTML=c.length?c.map((i,x)=>'<div class="line"><span>'+i.nome+'<br><small>'+fmt(i.preco)+'</small></span><span class="qtd"><button onclick="mudar('+x+',-1)">−</button>'+i.qtd+'<button onclick="mudar('+x+',1)">+</button></span><b>'+fmt(i.preco*i.qtd)+'</b></div>').join(''):'<p style="text-align:center">A encomenda está vazia. <a href="index.html#loja"><u>Ver a coleção</u></a></p>';
+let t=c.reduce((a,i)=>a+i.preco*i.qtd,0);totalBox.innerHTML=c.length?'<div class="line" style="font-size:19px"><span>Total</span><b>'+fmt(t)+'</b></div>':'';}
+function mudar(x,d){let c=carrinho();c[x].qtd+=d;if(c[x].qtd<1)c.splice(x,1);guardar(c);desenhar();}
+desenhar();
+f.onsubmit=async e=>{e.preventDefault();if(!logado()){pedirLogin('encomenda.html');return;}let c=carrinho();if(!c.length){msg.textContent='Adicione uma peça primeiro.';return;}
+let fd=new FormData(f);let t=c.reduce((a,i)=>a+i.preco*i.qtd,0);msg.textContent='A registar…';
+try{let n=await saveOrder(c.map(i=>({nome:i.nome,qtd:i.qtd,preco:i.preco})),fd.get('nome'),fd.get('telefone'),fd.get('email')||localStorage.ninho_email||'',t,fd.get('pag'),fd.get('notas'),fd.get('endereco'));
+localStorage.removeItem('ninho_cart');atualizarCount();desenhar();msg.textContent='Encomenda '+n+' registada. Pagamento '+fd.get('pag')+' pendente — confirmamos no chat. Obrigado.';f.reset();}
+catch(err){msg.textContent='Não foi possível: '+err.message;}};
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-swap.js"></script></body></html>

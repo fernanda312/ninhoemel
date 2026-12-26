@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Ninho &amp; Mel</title><meta name="description" content="Ninho &amp; Mel — roupa, peluches e presentes para bebé e criança. Preços em MT."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=ninho3"></head><body>
+<div class="topbar">Nova coleção · Entrega em todo o país</div>
+<header><div class="hrow"><button class="iconbtn" data-menu>☰ Menu</button><a class="logo" href="index.html">Ninho &amp; Mel<small>Bebé · Criança</small></a><div class="hbtns"><a class="iconbtn" id="loginBtn" href="conta.html">Entrar</a><a class="iconbtn" href="encomenda.html">Encomenda<span id="encCount"></span></a></div></div>
+<nav class="main"><a href="index.html#nascimento">Nascimento</a><a href="index.html#loja" data-f="menina">Menina</a><a href="index.html#loja" data-f="menino">Menino</a><a href="index.html#peluches">Peluches</a><a href="index.html#loja" data-f="quarto">Quarto</a><a href="index.html#presentes">Presentes</a><a href="chat.html">Chat</a></nav></header>
+<div class="menu" id="menu"><button class="iconbtn menu-close" data-close>✕ Fechar</button><div class="menu-in"><div class="menu-links">
+<a href="index.html#nascimento" data-img="img/bebe.jpg"><span>01</span>Nascimento</a>
+<a href="index.html#loja" data-img="img/menina.jpg"><span>02</span>Menina</a>
+<a href="index.html#loja" data-img="img/menino.jpg"><span>03</span>Menino</a>
+<a href="index.html#peluches" data-img="img/leon.jpg"><span>04</span>Peluches</a>
+<a href="index.html#loja" data-img="img/quarto.jpg"><span>05</span>Quarto</a>
+<a href="index.html#presentes" data-img="img/presente.jpg"><span>06</span>Presentes</a>
+<a href="conta.html" data-img="img/enxoval.jpg"><span>07</span>A minha conta</a>
+<a href="chat.html" data-img="img/coelho.jpg"><span>08</span>Chat</a>
+</div><div class="menu-img"><img id="menuImg" src="img/bebe.jpg" alt=""></div></div></div>
+
+<main class="pagina"><div class="wrap"><p class="eyebrow">Admin</p><h2>Painel Ninho &amp; Mel</h2><p id="estado" style="font-weight:500;text-align:center">A verificar sessão…</p><div id="painel"></div></div></main>
+<footer><div class="wrap"><a class="logo" href="index.html">Ninho &amp; Mel<small>Bebé · Criança</small></a>
+<div class="flinks"><a href="index.html#loja">Loja</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div>
+<p>Roupa, peluches e presentes para bebé e criança · Pagamento M-Pesa e e-Mola · Entrega em todo o país</p>
+<p style="margin-top:10px">© 2026 Ninho &amp; Mel. Todos os direitos reservados.</p></div></footer>
+<script src="produtos.js?v=ninho3"></script><script src="supabase.js?v=ninho3"></script><script src="app.js?v=ninho3"></script>
+<script>
+(async function(){if(!logado()){estado.innerHTML='Entre com a conta admin. <a href="conta.html?next=admin.html"><u>Entrar</u></a>';return;}
+if(localStorage.ninho_email!=='rafaelcosta.884@outlook.com'){estado.textContent='Acesso reservado ao admin.';return;}
+estado.textContent='Admin: '+localStorage.ninho_email;
+try{var o=await api('/rest/v1/site_orders?site=eq.ninhoemel&order=created_at.desc&limit=50','GET',null,localStorage.ninho_token);
+var c=await api('/rest/v1/site_chat_messages?site=eq.ninhoemel&order=created_at.desc&limit=50','GET',null,localStorage.ninho_token);
+painel.innerHTML='<h2 style="font-size:34px;margin:36px 0 8px">Encomendas</h2>'+((o||[]).map(function(r){return '<div class="line"><span><b>'+r.order_number+'</b> — '+r.customer_name+' — '+r.phone+'<br>'+(Array.isArray(r.items)?r.items.map(i=>i.nome+' ×'+i.qtd).join(', '):'')+'</span><b>'+fmt(r.total)+' — '+r.status+'</b></div>'}).join('')||'<p>Sem encomendas.</p>')
++'<h2 style="font-size:34px;margin:42px 0 8px">Chat</h2>'+((c||[]).map(function(r){return '<div class="line"><span>'+String(r.message).replace(/</g,'&lt;')+'<br><small>'+r.conversation_id+'</small></span><b>'+r.sender+'</b></div>'}).join('')||'<p>Sem mensagens.</p>')
++'<form id="resp" style="max-width:640px;margin:28px auto"><label>Responder (ID da conversa)</label><input name="conv" required><label>Resposta</label><textarea name="texto" rows="2" required></textarea><button class="btn" style="margin-top:16px">Enviar resposta</button><p id="rmsg" style="font-weight:500;margin-top:10px"></p></form>';
+document.getElementById('resp').onsubmit=async function(e){e.preventDefault();let fd=new FormData(e.target);try{await api('/rest/v1/site_chat_messages','POST',{site:'ninhoemel',conversation_id:fd.get('conv'),sender:'admin',message:fd.get('texto')},localStorage.ninho_token);rmsg.textContent='Resposta enviada.';e.target.reset();}catch(err){rmsg.textContent='Erro: '+err.message;}};
+}catch(e){painel.textContent='Erro: '+e.message;}})();
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-swap.js"></script></body></html>
